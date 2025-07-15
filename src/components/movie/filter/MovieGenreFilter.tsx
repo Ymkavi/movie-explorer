@@ -24,7 +24,7 @@ const MovieGenreFilter = ({ genres }: { genres: Genre[] }) => {
       <Label>Genres</Label>
       <GenreToggleGroup
         genres={genres}
-        defaultSelectedIds={withGenres ?? []}
+        selectedIds={withGenres ?? []}
         onChange={handleChange}
         isDisabled={isPending}
       />
