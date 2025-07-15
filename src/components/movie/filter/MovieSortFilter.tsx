@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useQueryState } from "nuqs";
 import { Collapsible, CollapsibleContent } from "@/components/ui/collapsible";
 import {
@@ -23,7 +23,11 @@ const MovieSortFilter = () => {
   );
   const [isOpened, setIsOpened] = useState(true);
 
-  const isHydrated = typeof window !== "undefined" && sortBy !== undefined;
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
 
   return (
     <Collapsible
@@ -34,7 +38,7 @@ const MovieSortFilter = () => {
     >
       <FilterCollapsibleTrigger label="Sort By" />
       <CollapsibleContent className="w-full">
-        {isHydrated ? (
+        {hydrated ? (
           <Select
             value={sortBy}
             onValueChange={(value) => setSortBy(value as MovieSortOption)}
