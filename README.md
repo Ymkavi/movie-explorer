@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎬 Movie Explorer
 
-## Getting Started
+**Movie Explorer** is a sleek and modern web app for discovering movies and TV shows. Built with the power of **Next.js App Router**, **Tailwind CSS**, and **ShadCN UI**, it connects to **The Movie Database (TMDB) API** to provide an immersive movie browsing experience.
 
-First, run the development server:
+## 🚀 Features
+
+- 🔍 **Genre & Keyword Filtering** – Easily find content by genres and keywords
+- 🎯 **Advanced Sorting Options**:
+  - Popularity (High ↔ Low)
+  - Release Date (Newest ↔ Oldest)
+  - Revenue
+  - Title (A-Z / Z-A)
+  - Rating
+  - Vote Count
+- 🗓 **Release Date Range Filter**
+- 🎞 **Media Section with Tabs**:
+  - Posters & backdrops in carousels
+  - Embedded videos (trailers, teasers, etc.)
+- 📄 **Detailed Movie Pages** with all relevant metadata
+
+## 🧰 Tech Stack
+
+- [Next.js (App Router)](https://nextjs.org/docs/app)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [ShadCN UI](https://ui.shadcn.com/)
+- [TMDB API](https://www.themoviedb.org/documentation/api)
+
+## 📦 Installation
+
+```bash
+git clone https://github.com/your-username/movie-explorer.git
+cd movie-explorer
+npm install
+```
+
+## 🏃 Running the Project
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+> Visit `http://localhost:3000` to start exploring.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🔑 Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a `.env` file with your TMDB Auth Token key:
 
-## Learn More
+`TMDB_AUTH_TOKEN=your_tmdb_auth_token_here`
 
-To learn more about Next.js, take a look at the following resources:
+## 🌐 Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+_Coming soon_
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📸 Screenshots
 
-## Deploy on Vercel
+_Coming soon_
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📄 License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT License
