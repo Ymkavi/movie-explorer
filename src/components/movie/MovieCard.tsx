@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import Movie from "@/types/Movie";
-import { getTMDBImageUrl } from "@/lib/image";
+import { getPosterImageUrl } from "@/lib/image";
 import FallbackImage from "@/components/FallbackImage";
 
 const MovieCard = ({ movie }: { movie: Movie }) => {
@@ -23,7 +23,7 @@ const MovieCard = ({ movie }: { movie: Movie }) => {
             </span>
           )}
           <FallbackImage
-            src={getTMDBImageUrl(movie.poster_path, "w500")}
+            src={getPosterImageUrl(movie.poster_path, "w500")}
             alt={movie.title}
             fill
             sizes="(min-width: 1024px) 300px, (min-width: 640px) 200px, 100vw"

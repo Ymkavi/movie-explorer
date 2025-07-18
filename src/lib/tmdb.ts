@@ -3,7 +3,7 @@
 import { ParsedMovieSearchParams, movieSerializer } from "@/lib/searchParams";
 import { GenreList } from "@/types/Genre";
 import Keyword, { KeywordList } from "@/types/Keyword";
-import { MovieList } from "@/types/Movie";
+import { MovieDetails, MovieList } from "@/types/Movie";
 
 const BASE_URL = "https://api.themoviedb.org/3";
 const TMDB_AUTH_TOKEN = process.env.TMDB_AUTH_TOKEN!;
@@ -42,6 +42,24 @@ export const getMovies = async (page: number, params: ParsedMovieSearchParams) =
   searchParams.set("page", page.toString());
 
   return await fetchTMDB<MovieList>("/discover/movie", searchParams);
+};
+
+type AppendToMovieDetailsOption =
+  | "images"
+  | "recommendations"
+  | "credits"
+  | "keywords"
+  | "videos";
+
+export const getMovieDetails = async (
+  movieId: string,
+  appendToResponse?: AppendToMovieDetailsOption[]
+) => {
+  const searchParams = appendToResponse && {
+    append_to_response: appendToResponse.join(","),
+  };
+
+  return await fetchTMDB<MovieDetails>(`/movie/${movieId}`, searchParams);
 };
 
 export const getGenres = async (type: "movie" | "tv") => {

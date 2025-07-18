@@ -1,3 +1,6 @@
+import Credits from "@/types/Credits";
+import Genre from "@/types/Genre";
+import Keyword from "@/types/Keyword";
 import { PaginatedGenericList } from "@/types/utils";
 
 interface Movie {
@@ -10,6 +13,66 @@ interface Movie {
 }
 
 export type MovieList = PaginatedGenericList<Movie>;
+
+type MovieStatus =
+  | "Rumored"
+  | "Planned"
+  | "In Production"
+  | "Post Production"
+  | "Released"
+  | "Canceled";
+
+export interface ProductionCompany {
+  id: string;
+  logo_path: string;
+  name: string;
+  origin_country: string;
+}
+
+interface ProductionCountry {
+  iso_3166_1: string;
+  name: string;
+}
+
+interface SpokenLanguage {
+  english_name: string;
+  iso_639_1: string;
+  name: string;
+}
+
+export interface MovieImageInfo {
+  file_path: string;
+}
+
+export interface MovieVideoInfo {
+  key: string;
+  site: "YouTube" | "Vimeo";
+  name: string;
+}
+
+export interface MovieDetails extends Movie {
+  tagline: string;
+  overview: string;
+  genres: Genre[];
+  vote_count: number;
+  status: MovieStatus;
+  runtime: number;
+  backdrop_path: string;
+  original_title: string;
+  original_language: string;
+  production_companies: ProductionCompany[];
+  production_countries: ProductionCountry[];
+  spoken_languages: SpokenLanguage[];
+  homepage: string;
+  credits?: Credits;
+  recommendations?: MovieList;
+  keywords?: { keywords: Keyword[] };
+  images?: {
+    posters: MovieImageInfo[];
+    backdrops: MovieImageInfo[];
+  };
+  videos?: PaginatedGenericList<MovieVideoInfo>;
+}
 
 export const MovieSort = [
   "popularity.desc",
@@ -39,8 +102,8 @@ export const MovieSortLabels: Record<MovieSortOption, string> = {
   "revenue.asc": "Revenue (Low to High)",
   "primary_release_date.desc": "Primary Release (Newest First)",
   "primary_release_date.asc": "Primary Release (Oldest First)",
-  "original_title.asc": "Title (A–Z)",
-  "original_title.desc": "Title (Z–A)",
+  "original_title.asc": "Title (A-Z)",
+  "original_title.desc": "Title (Z-A)",
   "vote_average.desc": "Rating (High to Low)",
   "vote_average.asc": "Rating (Low to High)",
   "vote_count.desc": "Votes (Most First)",
