@@ -3,7 +3,7 @@
 import { useTransition } from "react";
 import { useQueryState } from "nuqs";
 import { Label } from "@/components/ui/label";
-import { movieSearchParams } from "@/lib/searchParams";
+import { movieFilterParams } from "@/lib/movieFilterParams";
 import ReleaseDatePicker from "@/components/ReleaseDatePicker";
 
 const MovieReleaseRangeFilter = () => {
@@ -11,12 +11,12 @@ const MovieReleaseRangeFilter = () => {
 
   const [fromDate, setFromDate] = useQueryState(
     "release_date.gte",
-    movieSearchParams["release_date.gte"].withOptions({ shallow: false, startTransition })
+    movieFilterParams["release_date.gte"].withOptions({ shallow: false, startTransition })
   );
 
   const [toDate, setToDate] = useQueryState(
     "release_date.lte",
-    movieSearchParams["release_date.lte"].withOptions({ shallow: false, startTransition })
+    movieFilterParams["release_date.lte"].withOptions({ shallow: false, startTransition })
   );
 
   return (

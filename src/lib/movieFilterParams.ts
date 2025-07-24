@@ -9,7 +9,7 @@ import {
 } from "nuqs/server";
 import { MovieSort } from "@/types/Movie";
 
-export const movieSearchParams = {
+export const movieFilterParams = {
   sort_by: parseAsStringLiteral(MovieSort).withDefault("popularity.desc"),
   include_adult: parseAsBoolean.withDefault(false),
   "release_date.gte": parseAsIsoDate,
@@ -18,12 +18,10 @@ export const movieSearchParams = {
   with_keywords: parseAsArrayOf(parseAsString, ","),
 } as const;
 
-export const movieSearchParamsCache = createSearchParamsCache(movieSearchParams);
+export const movieFilterParamsCache = createSearchParamsCache(movieFilterParams);
 
-export type ParsedMovieSearchParams = Awaited<
-  ReturnType<typeof movieSearchParamsCache.parse>
+export type ParsedMovieFilterParams = Awaited<
+  ReturnType<typeof movieFilterParamsCache.parse>
 >;
 
-export const movieSerializer = createSerializer(movieSearchParams);
-
-export type MovieSearchParam = keyof typeof movieSearchParams;
+export const movieSerializer = createSerializer(movieFilterParams);

@@ -2,17 +2,17 @@
 
 import { Button } from "@/components/ui/button";
 
-interface MovieReleaseCalendarFooterProps {
+interface MediaCalendarFooterProps {
   isDisabled: boolean;
   onSave: () => void;
   onReset: () => void;
 }
 
-const MovieReleaseCalendarFooter = ({
+const MediaCalendarFooter = ({
   isDisabled,
   onSave,
   onReset,
-}: MovieReleaseCalendarFooterProps) => {
+}: MediaCalendarFooterProps) => {
   return (
     <div className="flex flex-col gap-1 w-full mt-2">
       <Button disabled={isDisabled} onClick={onSave}>
@@ -30,4 +30,4 @@ const MovieReleaseCalendarFooter = ({
   );
 };
 
-export default MovieReleaseCalendarFooter;
+export default MediaCalendarFooter;

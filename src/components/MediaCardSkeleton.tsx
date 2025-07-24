@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
-const MovieCardSkeleton = () => {
+const MediaCardSkeleton = () => {
   return (
     <Card className="py-0 gap-3">
       <CardHeader className="px-0 relative aspect-[2/3] rounded-t-xl overflow-hidden">
@@ -15,4 +15,4 @@ const MovieCardSkeleton = () => {
   );
 };
 
-export default MovieCardSkeleton;
+export default MediaCardSkeleton;

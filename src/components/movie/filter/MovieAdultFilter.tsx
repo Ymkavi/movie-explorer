@@ -2,14 +2,14 @@
 
 import { useTransition } from "react";
 import { useQueryState } from "nuqs";
-import { movieSearchParams } from "@/lib/searchParams";
+import { movieFilterParams } from "@/lib/movieFilterParams";
 import AdultFilter from "@/components/AdultFilter";
 
 const MovieAdultFilter = () => {
   const [isPending, startTransition] = useTransition();
   const [includeAdult, setIncludeAdult] = useQueryState(
     "include_adult",
-    movieSearchParams.include_adult.withOptions({ shallow: false, startTransition })
+    movieFilterParams.include_adult.withOptions({ shallow: false, startTransition })
   );
 
   return (

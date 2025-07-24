@@ -1,16 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { movieSearchParams } from "@/lib/searchParams";
 import { getKeywordsByIds } from "@/lib/tmdb";
-import { useQueryState } from "nuqs";
 import Keyword from "@/types/Keyword";
-import MovieKeywordFilter from "@/components/movie/filter/MovieKeywordFilter";
+import KeywordFilter from "@/components/KeywordFilter";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Label } from "@/components/ui/label";
 
-const MovieKeywordFilterWrapper = () => {
-  const [with_keywords] = useQueryState("with_keywords", movieSearchParams.with_keywords);
+interface KeywordFilterWrapperProps {
+  withKeywords: string[];
+  setWithKeywords: (keywords: string[] | null) => void;
+  isDisabled: boolean;
+}
+
+const KeywordFilterWrapper = ({
+  withKeywords,
+  setWithKeywords,
+  isDisabled,
+}: KeywordFilterWrapperProps) => {
   const [defaultKeywords, setDefaultKeywords] = useState<Keyword[]>([]);
   const [hasFetched, setHasFetched] = useState(false);
 
@@ -19,7 +26,7 @@ const MovieKeywordFilterWrapper = () => {
       return;
     }
 
-    if (!with_keywords || with_keywords.length === 0) {
+    if (!withKeywords || withKeywords.length === 0) {
       setHasFetched(true);
       return;
     }
@@ -31,14 +38,18 @@ const MovieKeywordFilterWrapper = () => {
       setHasFetched(true);
     };
 
-    fetchKeywords(with_keywords);
-  }, [hasFetched, with_keywords]);
+    fetchKeywords(withKeywords);
+  }, [hasFetched, withKeywords]);
 
   return (
     <div className="flex flex-col gap-3">
       <Label>Keywords</Label>
       {hasFetched ? (
-        <MovieKeywordFilter defaultKeywords={defaultKeywords} />
+        <KeywordFilter
+          defaultKeywords={defaultKeywords}
+          setWithKeywords={setWithKeywords}
+          isDisabled={isDisabled}
+        />
       ) : (
         <Skeleton className="h-9 w-48 rounded" />
       )}
@@ -46,4 +57,4 @@ const MovieKeywordFilterWrapper = () => {
   );
 };
 
-export default MovieKeywordFilterWrapper;
+export default KeywordFilterWrapper;

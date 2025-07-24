@@ -1,11 +1,11 @@
 import MovieGrid from "@/components/movie/MovieGrid";
-import { ParsedMovieSearchParams } from "@/lib/searchParams";
+import { ParsedMovieFilterParams } from "@/lib/movieFilterParams";
 import { getMovies } from "@/lib/tmdb";
 
 const MovieGridWrapper = async ({
   searchParams,
 }: {
-  searchParams: ParsedMovieSearchParams;
+  searchParams: ParsedMovieFilterParams;
 }) => {
   const movies = await getMovies(1, searchParams);
 

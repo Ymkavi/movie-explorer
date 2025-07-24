@@ -1,9 +1,11 @@
 "use server";
 
-import { ParsedMovieSearchParams, movieSerializer } from "@/lib/searchParams";
+import { ParsedMovieFilterParams, movieSerializer } from "@/lib/movieFilterParams";
+import { ParsedTVShowFilterParams, tvShowSerializer } from "@/lib/tvShowFilterParams";
 import { GenreList } from "@/types/Genre";
 import Keyword, { KeywordList } from "@/types/Keyword";
 import { MovieDetails, MovieList } from "@/types/Movie";
+import { TvShowList } from "@/types/TvShow";
 
 const BASE_URL = "https://api.themoviedb.org/3";
 const TMDB_AUTH_TOKEN = process.env.TMDB_AUTH_TOKEN!;
@@ -37,7 +39,7 @@ export const getPopularMovies = async (page: number = 1) => {
   });
 };
 
-export const getMovies = async (page: number, params: ParsedMovieSearchParams) => {
+export const getMovies = async (page: number, params: ParsedMovieFilterParams) => {
   const searchParams = new URLSearchParams(movieSerializer(params));
   searchParams.set("page", page.toString());
 
@@ -60,6 +62,13 @@ export const getMovieDetails = async (
   };
 
   return await fetchTMDB<MovieDetails>(`/movie/${movieId}`, searchParams);
+};
+
+export const getTvShows = async (page: number, params: ParsedTVShowFilterParams) => {
+  const searchParams = new URLSearchParams(tvShowSerializer(params));
+  searchParams.set("page", page.toString());
+
+  return fetchTMDB<TvShowList>("/discover/tv", searchParams);
 };
 
 export const getGenres = async (type: "movie" | "tv") => {

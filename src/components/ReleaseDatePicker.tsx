@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { ChevronDownIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import MovieReleaseCalendarFooter from "@/components/movie/filter/MovieReleaseCalendarFooter";
+import MediaCalendarFooter from "@/components/MediaCalendarFooter";
 
 interface ReleaseDatePickerProps {
   label: string;
@@ -70,7 +70,7 @@ const ReleaseDatePicker = ({
             captionLayout="dropdown"
             disabled={isDisabled}
             footer={
-              <MovieReleaseCalendarFooter
+              <MediaCalendarFooter
                 isDisabled={isDisabled}
                 onSave={handleSave}
                 onReset={handleReset}

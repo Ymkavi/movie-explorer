@@ -1,34 +1,26 @@
 "use client";
 
-import { useTransition } from "react";
-import { useQueryState } from "nuqs";
-import GenreToggleGroup from "@/components/GenreToggleGroup";
-import { movieSearchParams } from "@/lib/searchParams";
+import GenreFilter from "@/components/GenreFilter";
+import { movieFilterParams } from "@/lib/movieFilterParams";
 import Genre from "@/types/Genre";
-import { Label } from "@/components/ui/label";
+import { useQueryState } from "nuqs";
+import { useTransition } from "react";
 
 const MovieGenreFilter = ({ genres }: { genres: Genre[] }) => {
   const [isPending, startTransition] = useTransition();
 
   const [withGenres, setWithGenres] = useQueryState(
     "with_genres",
-    movieSearchParams.with_genres.withOptions({ shallow: false, startTransition })
+    movieFilterParams.with_genres.withOptions({ shallow: false, startTransition })
   );
 
-  const handleChange = (selected: string[]) => {
-    setWithGenres(selected.length !== 0 ? selected : null);
-  };
-
   return (
-    <div className="flex flex-col gap-3">
-      <Label>Genres</Label>
-      <GenreToggleGroup
-        genres={genres}
-        selectedIds={withGenres ?? []}
-        onChange={handleChange}
-        isDisabled={isPending}
-      />
-    </div>
+    <GenreFilter
+      genres={genres}
+      selectedGenreIds={withGenres ?? []}
+      onGenresSelected={setWithGenres}
+      isDisabled={isPending}
+    />
   );
 };
 

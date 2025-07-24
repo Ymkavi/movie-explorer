@@ -1,15 +1,15 @@
-"use client";
-
 import FilterCollapsibleTrigger from "@/components/FilterCollapsibleTrigger";
 import MovieAdultFilter from "@/components/movie/filter/MovieAdultFilter";
-import MovieGenreFilter from "@/components/movie/filter/MovieGenreFilter";
-import MovieKeywordFilterWrapper from "@/components/movie/filter/MovieKeywordFilterWrapper";
 import MovieReleaseRangeFilter from "@/components/movie/filter/MovieReleaseRangeFilter";
 import { Collapsible, CollapsibleContent } from "@/components/ui/collapsible";
 import { Separator } from "@/components/ui/separator";
-import Genre from "@/types/Genre";
+import MovieGenreFilter from "@/components/movie/filter/MovieGenreFilter";
+import { getGenres } from "@/lib/tmdb";
+import MovieKeywordFilter from "@/components/movie/filter/MovieKeywordFilter";
 
-const MovieFilters = ({ genres }: { genres: Genre[] }) => {
+const MovieFilters = async () => {
+  const { genres } = await getGenres("movie");
+
   return (
     <Collapsible
       defaultOpen
@@ -23,7 +23,7 @@ const MovieFilters = ({ genres }: { genres: Genre[] }) => {
         <Separator />
         <MovieGenreFilter genres={genres} />
         <Separator />
-        <MovieKeywordFilterWrapper />
+        <MovieKeywordFilter />
       </CollapsibleContent>
     </Collapsible>
   );
