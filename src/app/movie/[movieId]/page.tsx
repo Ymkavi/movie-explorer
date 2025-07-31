@@ -3,14 +3,12 @@ import { Metadata } from "next";
 import Link from "next/link";
 import MovieMainInfoSection from "@/components/movie/MovieMainInfoSection";
 import MovieCastSection from "@/components/movie/MovieCastSection";
-import MovieKeywordsSection from "@/components/movie/MovieKeywordsSection";
-import MovieProductionSection from "@/components/movie/MovieProductionSection";
-import MovieRecommendationSection from "@/components/movie/MovieRecommendationSection";
-import MovieMediaSection from "@/components/movie/MovieMediaSection";
-
-const getMovieTitle = (title: string, releaseDate: string) => {
-  return `${title} (${new Date(releaseDate).getFullYear()})`;
-};
+import KeywordsSection from "@/components/KeywordsSection";
+import ProductionSection from "@/components/ProductionSection";
+import RecommendationSection from "@/components/RecommendationSection";
+import MediaSection from "@/components/MediaSection";
+import { getPageTitle } from "@/lib/utils";
+import MovieCard from "@/components/movie/MovieCard";
 
 interface MoviePageProps {
   params: Promise<{ movieId: string }>;
@@ -21,7 +19,7 @@ export const generateMetadata = async ({ params }: MoviePageProps): Promise<Meta
 
   const movie = await getMovieDetails(movieId);
 
-  return { title: getMovieTitle(movie.title, movie.release_date) };
+  return { title: getPageTitle(movie.title, movie.release_date) };
 };
 
 const MoviePage = async ({ params }: MoviePageProps) => {
@@ -37,22 +35,25 @@ const MoviePage = async ({ params }: MoviePageProps) => {
 
   return (
     <main className="max-w-5xl mx-auto px-4 py-8 space-y-6">
-      <MovieMainInfoSection
-        header={getMovieTitle(movie.title, movie.release_date)}
-        movie={movie}
-      />
+      <MovieMainInfoSection movie={movie} />
       {movie.credits && <MovieCastSection cast={movie.credits.cast} />}
       {movie.images && movie.videos && (
-        <MovieMediaSection
+        <MediaSection
           posters={movie.images.posters}
           backdrops={movie.images.backdrops}
           videos={movie.videos.results}
         />
       )}
-      {movie.keywords && <MovieKeywordsSection keywords={movie.keywords.keywords} />}
-      <MovieProductionSection productionCompanies={movie.production_companies} />
+      {movie.keywords && (
+        <KeywordsSection baseUrl="/movies" keywords={movie.keywords.keywords} />
+      )}
+      <ProductionSection productionCompanies={movie.production_companies} />
       {movie.recommendations && (
-        <MovieRecommendationSection recommendations={movie.recommendations.results} />
+        <RecommendationSection
+          title="Recommended Movies"
+          recommendations={movie.recommendations.results}
+          CardComponent={MovieCard}
+        />
       )}
       {movie.homepage && (
         <section>

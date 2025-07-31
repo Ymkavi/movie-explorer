@@ -1,3 +1,10 @@
+import {
+  MediaImages,
+  MediaVideos,
+  ProductionCompany,
+  ProductionCountry,
+  SpokenLanguage,
+} from "@/types/common";
 import Credits from "@/types/Credits";
 import Genre from "@/types/Genre";
 import Keyword from "@/types/Keyword";
@@ -22,34 +29,6 @@ type MovieStatus =
   | "Released"
   | "Canceled";
 
-export interface ProductionCompany {
-  id: string;
-  logo_path: string;
-  name: string;
-  origin_country: string;
-}
-
-interface ProductionCountry {
-  iso_3166_1: string;
-  name: string;
-}
-
-interface SpokenLanguage {
-  english_name: string;
-  iso_639_1: string;
-  name: string;
-}
-
-export interface MovieImageInfo {
-  file_path: string;
-}
-
-export interface MovieVideoInfo {
-  key: string;
-  site: "YouTube" | "Vimeo";
-  name: string;
-}
-
 export interface MovieDetails extends Movie {
   tagline: string;
   overview: string;
@@ -67,11 +46,8 @@ export interface MovieDetails extends Movie {
   credits?: Credits;
   recommendations?: MovieList;
   keywords?: { keywords: Keyword[] };
-  images?: {
-    posters: MovieImageInfo[];
-    backdrops: MovieImageInfo[];
-  };
-  videos?: PaginatedGenericList<MovieVideoInfo>;
+  images?: MediaImages;
+  videos?: MediaVideos;
 }
 
 export const MovieSort = [

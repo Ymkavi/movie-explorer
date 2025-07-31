@@ -1,32 +1,15 @@
 import FallbackImage from "@/components/FallbackImage";
 import { Badge } from "@/components/ui/badge";
 import { getPosterImageUrl } from "@/lib/image";
+import { getPageTitle } from "@/lib/utils";
 import { MovieDetails } from "@/types/Movie";
 import Link from "next/link";
 
 interface MovieMainInfoSectionProps {
-  header: string;
-  movie: Pick<
-    MovieDetails,
-    | "title"
-    | "original_title"
-    | "poster_path"
-    | "tagline"
-    | "overview"
-    | "genres"
-    | "status"
-    | "release_date"
-    | "runtime"
-    | "vote_average"
-    | "original_language"
-    | "adult"
-    | "production_countries"
-    | "spoken_languages"
-    | "credits"
-  >;
+  movie: MovieDetails;
 }
 
-const MovieMainInfoSection = ({ movie, header }: MovieMainInfoSectionProps) => {
+const MovieMainInfoSection = ({ movie }: MovieMainInfoSectionProps) => {
   return (
     <section className="flex flex-col lg:flex-row gap-6">
       <div className="w-full lg:w-1/3">
@@ -42,7 +25,9 @@ const MovieMainInfoSection = ({ movie, header }: MovieMainInfoSectionProps) => {
         </div>
       </div>
       <div className="flex-1 space-y-3">
-        <h1 className="text-3xl font-bold">{header}</h1>
+        <h1 className="text-3xl font-bold">
+          {getPageTitle(movie.title, movie.release_date)}
+        </h1>
         {movie.original_title !== movie.title && (
           <p className="text-muted-foreground text-sm italic">
             Original title: {movie.original_title}
@@ -81,13 +66,13 @@ const MovieMainInfoSection = ({ movie, header }: MovieMainInfoSectionProps) => {
             <>
               {movie.credits.crew.find((c) => c.job === "Director") && (
                 <li>
-                  <strong>Director:</strong>{" "}
+                  <strong>Director: </strong>
                   {movie.credits.crew.find((c) => c.job === "Director")?.name}
                 </li>
               )}
               {movie.credits.crew.find((c) => c.job === "Producer") && (
                 <li>
-                  <strong>Producer:</strong>{" "}
+                  <strong>Producer: </strong>
                   {movie.credits.crew
                     .filter((c) => c.job === "Producer")
                     .map((p) => p.name)

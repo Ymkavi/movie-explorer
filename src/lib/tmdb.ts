@@ -5,7 +5,7 @@ import { ParsedTVShowFilterParams, tvShowSerializer } from "@/lib/tvShowFilterPa
 import { GenreList } from "@/types/Genre";
 import Keyword, { KeywordList } from "@/types/Keyword";
 import { MovieDetails, MovieList } from "@/types/Movie";
-import { TvShowList } from "@/types/TvShow";
+import { TvShowDetails, TvShowList } from "@/types/TvShow";
 
 const BASE_URL = "https://api.themoviedb.org/3";
 const TMDB_AUTH_TOKEN = process.env.TMDB_AUTH_TOKEN!;
@@ -69,6 +69,24 @@ export const getTvShows = async (page: number, params: ParsedTVShowFilterParams)
   searchParams.set("page", page.toString());
 
   return fetchTMDB<TvShowList>("/discover/tv", searchParams);
+};
+
+type AppendToTvShowDetailsOption =
+  | "images"
+  | "recommendations"
+  | "credits"
+  | "videos"
+  | "keywords";
+
+export const getTvShowDetails = async (
+  tvShowId: string,
+  appendToResponse?: AppendToTvShowDetailsOption[]
+) => {
+  const searchParams = appendToResponse && {
+    append_to_response: appendToResponse.join(","),
+  };
+
+  return await fetchTMDB<TvShowDetails>(`/tv/${tvShowId}`, searchParams);
 };
 
 export const getGenres = async (type: "movie" | "tv") => {

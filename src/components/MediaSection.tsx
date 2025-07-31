@@ -1,7 +1,6 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getBackdropImageUrl, getPosterImageUrl } from "@/lib/image";
 import MovieImageCarousel from "@/components/movie/MovieImageCarousel";
-import { MovieImageInfo, MovieVideoInfo } from "@/types/Movie";
 import {
   Carousel,
   CarouselContent,
@@ -9,14 +8,15 @@ import {
   CarouselPrevious,
   CarouselNext,
 } from "@/components/ui/carousel";
+import { ImageInfo, VideoInfo } from "@/types/common";
 
-interface MovieMediaSectionProps {
-  posters: MovieImageInfo[];
-  backdrops: MovieImageInfo[];
-  videos: MovieVideoInfo[];
+interface MediaSectionProps {
+  posters: ImageInfo[];
+  backdrops: ImageInfo[];
+  videos: VideoInfo[];
 }
 
-const MovieMediaSection = ({ posters, backdrops, videos }: MovieMediaSectionProps) => {
+const MediaSection = ({ posters, backdrops, videos }: MediaSectionProps) => {
   const getVideoUrlByType = (type: "Vimeo" | "YouTube", key: string) => {
     if (type === "YouTube") {
       return `https://www.youtube.com/embed/${key}`;
@@ -81,4 +81,4 @@ const MovieMediaSection = ({ posters, backdrops, videos }: MovieMediaSectionProp
   );
 };
 
-export default MovieMediaSection;
+export default MediaSection;

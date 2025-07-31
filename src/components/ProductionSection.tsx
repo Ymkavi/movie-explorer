@@ -1,9 +1,9 @@
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { getLogoImageUrl } from "@/lib/image";
 import FallbackImage from "@/components/FallbackImage";
-import { ProductionCompany } from "@/types/Movie";
+import { ProductionCompany } from "@/types/common";
 
-const MovieProductionSection = ({
+const ProductionSection = ({
   productionCompanies,
 }: {
   productionCompanies: ProductionCompany[];
@@ -41,4 +41,4 @@ const MovieProductionSection = ({
   );
 };
 
-export default MovieProductionSection;
+export default ProductionSection;

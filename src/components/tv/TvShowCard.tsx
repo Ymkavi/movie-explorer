@@ -12,7 +12,7 @@ const TvShowCard = ({ item }: { item: TvShow }) => {
 
   return (
     <MediaCard
-      link={`/tv/${item.id}`}
+      link={`/tv-show/${item.id}`}
       title={item.name}
       posterPath={item.poster_path}
       voteAverage={item.vote_average}

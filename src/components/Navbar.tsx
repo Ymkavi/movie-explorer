@@ -29,7 +29,7 @@ export function Navbar() {
               <Link href="/movies" className={linkClass("/movies")}>
                 Movies
               </Link>
-              <Link href="/tv" className={linkClass("/tv")}>
+              <Link href="/tv-shows" className={linkClass("/tv")}>
                 TV Shows
               </Link>
             </nav>
@@ -48,7 +48,7 @@ export function Navbar() {
                   <Link href="/movies" className={linkClass("/movies")}>
                     Movies
                   </Link>
-                  <Link href="/tv" className={linkClass("/tv")}>
+                  <Link href="/tv-shows" className={linkClass("/tv")}>
                     TV Shows
                   </Link>
                 </div>
